@@ -878,7 +878,10 @@ timeline.push({
         <option>25–34 years</option>
         <option>35–44 years</option>
         <option>45–54 years</option>
-        <option>55 years or above</option>
+        <option>55-64</option>
+        <option>65 years or above</option>
+      
+      
       </select>
       <p>
         <strong>3. What is your gender?</strong>
@@ -888,7 +891,7 @@ timeline.push({
         <option>Female</option>
         <option>Male</option>
         <option>Non-binary</option>
-        <option>Other</option>
+        <option>Prefer to self-describe</option>
         <option>Prefer not to say</option>
       </select>
       <div id="gender-other-container" style="display:none; margin-top:10px;">
@@ -980,7 +983,7 @@ timeline.push({
         errorMessage = "Please select your age.";
       } else if (consent === "Yes" && !gender) {
         errorMessage = "Please select your gender.";
-      } else if (consent === "Yes" && gender === "Other" && !genderOther) {
+      } else if (consent === "Yes" && gender === "Prefer to self-describe" && !genderOther) {
         errorMessage = "Please specify your gender.";
       } else if (consent === "Yes" && !education) {
         errorMessage = "Please select your education level.";
