@@ -731,9 +731,11 @@ psiqHTML += `
 // =========================================================
 
 
-const jsPsych = initJsPsych({
-
+  const jsPsych = initJsPsych({
   display_element: "experiment",
+
+  show_progress_bar: true,
+  message_progress_bar: "Study progress",
 
   on_finish: function() {
 
