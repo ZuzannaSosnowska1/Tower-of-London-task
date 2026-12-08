@@ -2032,12 +2032,12 @@ const psiqTrial = {
 
 };
 
+
 let strategySurveyResponses = {
   selected_strategy_options: [],
   other_strategy_description: ""
 };
 
-  
 const strategySurveyTrial = {
   type: jsPsychHtmlButtonResponse,
 
@@ -2045,7 +2045,6 @@ const strategySurveyTrial = {
     <div style="max-width: 700px; margin: auto; text-align: left;">
 
       <h3>While solving the previous task, what strategies did you use?</h3>
-
       <p>Select all options that apply.</p>
 
       <label style="display:block; margin:12px 0;">
@@ -2069,8 +2068,8 @@ const strategySurveyTrial = {
       </label>
 
       <label style="display:block; margin:12px 0;">
-        <input type="checkbox" name="strategy_option" value="I used physical gestures or strategies to help solve the task (e.g.pointing to the ball or a peg)">
-        I used physical gestures or strategies to help solve the task (e.g.pointing to the ball or a peg)
+        <input type="checkbox" name="strategy_option" value="I used physical gestures or strategies to help solve the task (e.g. pointing to the ball or a peg)">
+        I used physical gestures or strategies to help solve the task (e.g. pointing to the ball or a peg)
       </label>
 
       <label style="display:block; margin:12px 0;">
@@ -2078,13 +2077,10 @@ const strategySurveyTrial = {
         I thought of the positions of the balls and pegs and distances, relations between them and directions in which they should be moved
       </label>
 
-
-
-       <label style="display:block; margin:12px 0;">
-        <input type="checkbox" name="strategy_option" value="I used trial and error strategy, I tried different options tested them if they did not work adjusted them in order to solve the task">
-        I used trial and error strategy, I tried different options tested them if they did not work adjusted them in order to solve the task
+      <label style="display:block; margin:12px 0;">
+        <input type="checkbox" name="strategy_option" value="I used trial and error strategy">
+        I used trial and error strategy
       </label>
-
 
       <label style="display:block; margin:12px 0;">
         <input type="checkbox"
@@ -2099,8 +2095,7 @@ const strategySurveyTrial = {
           id="strategy-other-text"
           placeholder="Please describe your strategy"
           rows="4"
-          style="width:100%; padding:10px; box-sizing:border-box;">
-        </textarea>
+          style="width:100%; padding:10px; box-sizing:border-box;"></textarea>
       </div>
 
     </div>
@@ -2108,37 +2103,61 @@ const strategySurveyTrial = {
 
   choices: ["Continue"],
 
-on_load: function() {
-  const otherCheckbox = document.getElementById(
-    "strategy-other-checkbox"
-  );
+  data: {
+    task: "strategy_survey"
+  },
 
-  const otherContainer = document.getElementById(
-    "strategy-other-container"
-  );
+  on_load: function() {
+    const otherCheckbox = document.getElementById(
+      "strategy-other-checkbox"
+    );
 
-  const otherText = document.getElementById(
-    "strategy-other-text"
-  );
+    const otherContainer = document.getElementById(
+      "strategy-other-container"
+    );
 
-  // Show or hide the text area when Other is selected
-  otherCheckbox.addEventListener("change", function() {
-    otherContainer.style.display =
-      otherCheckbox.checked ? "block" : "none";
-  });
+    const otherText = document.getElementById(
+      "strategy-other-text"
+    );
 
-  // Save checkbox selections while the survey is visible
+    // Save all selected checkbox options
+    document.querySelectorAll(
+      'input[name="strategy_option"]'
+    ).forEach(function(checkbox) {
+      checkbox.addEventListener("change", function() {
+        strategySurveyResponses.selected_strategy_options =
+          Array.from(
+            document.querySelectorAll(
+              'input[name="strategy_option"]:checked'
+            )
+          ).map(input => input.value);
+      });
+    });
+
+    // Show or hide the Other text area
+    otherCheckbox.addEventListener("change", function() {
+      otherContainer.style.display =
+        otherCheckbox.checked ? "block" : "none";
+    });
+
+    // Save the Other description while the participant types
+    otherText.addEventListener("input", function() {
+      strategySurveyResponses.other_strategy_description =
+        otherText.value.trim();
+    });
+  },
+
   on_finish: function(data) {
-  data.selected_strategy_options =
-    strategySurveyResponses.selected_strategy_options;
+    data.selected_strategy_options =
+      strategySurveyResponses.selected_strategy_options;
 
-  data.other_strategy_description =
-    strategySurveyResponses.other_strategy_description;
-}
-  });
-},
+    data.other_strategy_description =
+      strategySurveyResponses.other_strategy_description;
+  }
+};
 
 timeline.push(strategySurveyTrial);
+
 
   
 timeline.push(psiqTrial);
