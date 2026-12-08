@@ -948,10 +948,12 @@ timeline.push({
     const educationOtherContainer =
       document.getElementById("education-other-container");
 
-    genderSelect.addEventListener("change", function() {
-      genderOtherContainer.style.display =
-        genderSelect.value === "Other" ? "block" : "none";
-    });
+   genderSelect.addEventListener("change", function() {
+  genderOtherContainer.style.display =
+    genderSelect.value === "Prefer to self-describe"
+      ? "block"
+      : "none";
+});
 
     educationSelect.addEventListener("change", function() {
       educationOtherContainer.style.display =
@@ -1006,7 +1008,9 @@ timeline.push({
         consent: consent,
         age: age,
         gender: gender,
-        gender_other: gender === "Other" ? genderOther : "",
+        gender_other: gender === "Prefer to self-describe"
+        ? genderOther
+       : "",
         education: education,
         education_other: education === "Other" ? educationOther : ""
       };
