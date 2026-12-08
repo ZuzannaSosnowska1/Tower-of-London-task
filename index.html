@@ -2032,7 +2032,12 @@ const psiqTrial = {
 
 };
 
+let strategySurveyResponses = {
+  selected_strategy_options: [],
+  other_strategy_description: ""
+};
 
+  
 const strategySurveyTrial = {
   type: jsPsychHtmlButtonResponse,
 
@@ -2103,38 +2108,35 @@ const strategySurveyTrial = {
 
   choices: ["Continue"],
 
-  on_load: function() {
-    const otherCheckbox = document.getElementById(
-      "strategy-other-checkbox"
-    );
+on_load: function() {
+  const otherCheckbox = document.getElementById(
+    "strategy-other-checkbox"
+  );
 
-    const otherContainer = document.getElementById(
-      "strategy-other-container"
-    );
+  const otherContainer = document.getElementById(
+    "strategy-other-container"
+  );
 
-    otherCheckbox.addEventListener("change", function() {
-      otherContainer.style.display =
-        otherCheckbox.checked ? "block" : "none";
-    });
-  },
+  const otherText = document.getElementById(
+    "strategy-other-text"
+  );
 
-  data: {
-    task: "strategy_survey"
-  },
+  // Show or hide the text area when Other is selected
+  otherCheckbox.addEventListener("change", function() {
+    otherContainer.style.display =
+      otherCheckbox.checked ? "block" : "none";
+  });
 
+  // Save checkbox selections while the survey is visible
   on_finish: function(data) {
-    const selectedOptions = Array.from(
-      document.querySelectorAll(
-        'input[name="strategy_option"]:checked'
-      )
-    ).map(input => input.value);
+  data.selected_strategy_options =
+    strategySurveyResponses.selected_strategy_options;
 
-    data.selected_strategy_options = selectedOptions;
-
-    data.other_strategy_description =
-      document.getElementById("strategy-other-text").value.trim();
-  }
-};
+  data.other_strategy_description =
+    strategySurveyResponses.other_strategy_description;
+}
+  });
+},
 
 timeline.push(strategySurveyTrial);
 
