@@ -2033,7 +2033,118 @@ const psiqTrial = {
 };
 
 
+const strategySurveyTrial = {
+  type: jsPsychHtmlButtonResponse,
+
+  stimulus: `
+    <div style="max-width: 700px; margin: auto; text-align: left;">
+
+      <h3>While solving the previous task, what strategies did you use?</h3>
+
+      <p>Select all options that apply.</p>
+
+      <label style="display:block; margin:12px 0;">
+        <input type="checkbox" name="strategy_option" value="I visualized the balls and pegs in my head">
+        I visualized the balls and pegs in my mind
+      </label>
+
+      <label style="display:block; margin:12px 0;">
+        <input type="checkbox" name="strategy_option" value="I used words, inner speech or semantic cues">
+        I used words, inner speech or semantic cues
+      </label>
+
+      <label style="display:block; margin:12px 0;">
+        <input type="checkbox" name="strategy_option" value="I used rules or step by step instructions">
+        I used rules or step by step instructions
+      </label>
+
+      <label style="display:block; margin:12px 0;">
+        <input type="checkbox" name="strategy_option" value="I thought of the properties and connections between the objects in the task without visualizing them">
+        I thought of the properties and connections between the objects in the task without visualizing them
+      </label>
+
+      <label style="display:block; margin:12px 0;">
+        <input type="checkbox" name="strategy_option" value="I used physical gestures or strategies to help solve the task (e.g.pointing to the ball or a peg)">
+        I used physical gestures or strategies to help solve the task (e.g.pointing to the ball or a peg)
+      </label>
+
+      <label style="display:block; margin:12px 0;">
+        <input type="checkbox" name="strategy_option" value="I thought of the positions of the balls and pegs and distances, relations between them and directions in which they should be moved">
+        I thought of the positions of the balls and pegs and distances, relations between them and directions in which they should be moved
+      </label>
+
+
+
+       <label style="display:block; margin:12px 0;">
+        <input type="checkbox" name="strategy_option" value="I used trial and error strategy, I tried different options tested them if they did not work adjusted them in order to solve the task">
+        I used trial and error strategy, I tried different options tested them if they did not work adjusted them in order to solve the task
+      </label>
+
+
+      <label style="display:block; margin:12px 0;">
+        <input type="checkbox"
+               id="strategy-other-checkbox"
+               name="strategy_option"
+               value="Other, please describe the strategy">
+        Other, please describe the strategy
+      </label>
+
+      <div id="strategy-other-container" style="display:none; margin-top:12px;">
+        <textarea
+          id="strategy-other-text"
+          placeholder="Please describe your strategy"
+          rows="4"
+          style="width:100%; padding:10px; box-sizing:border-box;">
+        </textarea>
+      </div>
+
+    </div>
+  `,
+
+  choices: ["Continue"],
+
+  on_load: function() {
+    const otherCheckbox = document.getElementById(
+      "strategy-other-checkbox"
+    );
+
+    const otherContainer = document.getElementById(
+      "strategy-other-container"
+    );
+
+    otherCheckbox.addEventListener("change", function() {
+      otherContainer.style.display =
+        otherCheckbox.checked ? "block" : "none";
+    });
+  },
+
+  data: {
+    task: "strategy_survey"
+  },
+
+  on_finish: function(data) {
+    const selectedOptions = Array.from(
+      document.querySelectorAll(
+        'input[name="strategy_option"]:checked'
+      )
+    ).map(input => input.value);
+
+    data.selected_strategy_options = selectedOptions;
+
+    data.other_strategy_description =
+      document.getElementById("strategy-other-text").value.trim();
+  }
+};
+
+timeline.push(additionalSurveyTrial);
+
+  
 timeline.push(psiqTrial);
+
+
+
+
+
 
 
 // =========================================================
