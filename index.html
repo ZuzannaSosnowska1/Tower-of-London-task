@@ -97,7 +97,7 @@
       justify-content: space-around;
       gap: 8px;
       min-height: 260px;
-      padding: 12px 8px 48px;
+      padding: 12px 8px 30px;
       border: 1px solid #ddd;
       border-radius: 8px;
       background: #fafafa;
@@ -126,7 +126,7 @@
 
     .peg-label {
       position: absolute;
-      bottom: -42px;
+      bottom: -26px;
       left: 0;
       width: 100%;
       font-weight: bold;
@@ -316,28 +316,11 @@
       }
 
       .psiq-scale {
-        display: flex;
-        flex-wrap: nowrap;
-        width: 100%;
         margin-top: 10px;
         justify-content: space-between;
-        align-items: flex-start;
-        gap: 0;
-      }
-
-      .psiq-scale label {
-        flex: 1 1 0;
-        min-width: 0;
-        font-size: 11px;
-      }
-
-      .psiq-scale input {
-        width: 14px;
-        height: 14px;
-        margin: 3px 0 0;
       }
     }
- 
+
   .study-contact {
   position: fixed;
   bottom: 0;
@@ -354,7 +337,7 @@
 body {
   padding-bottom: 55px;
 }
- 
+
   /* DEMOGRAPHIC QUESTIONNAIRE ONLY */
 
 /* Position and width of the questionnaire */
@@ -400,7 +383,7 @@ body {
   display: inline-block;
   margin: 0 auto;
 }
-  
+
   /* Participant ID - visible throughout the study */
 #participant-id-banner {
   position: fixed;
@@ -421,7 +404,7 @@ body {
   padding-top: 45px;
   padding-bottom: 55px;
 }
-  
+
   </style>
 
 
@@ -439,7 +422,7 @@ body {
   <strong id="participant-id-value"></strong>
 </div>
 
-  
+
 <div id="experiment"></div>
 
 <script>
@@ -448,13 +431,13 @@ body {
   const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyzTDHlaXX9bpIMEqucjqnt_rf35LCvlSSuwPWR6uHVx9cPCghGXboxoyZtdP9NJnU5MQ/exec";
 
-  
+
 
 // =========================================================
 // SETTINGS
 // =========================================================
 
-  
+
 const PEGS = ["A", "B", "C"];
 
 const CAPACITY = {
@@ -479,7 +462,7 @@ let psiqResponses = {};
 
 document.getElementById("participant-id-value").textContent =
   participantId;
-  
+
 // =========================================================
 // TOWER OF LONDON ROUNDS
 // =========================================================
@@ -783,7 +766,7 @@ psiqHTML += `
 
 
 
-    
+
     // Collect demographics, including both Other text fields.
     const demographics = {
       consent: consent,
@@ -930,6 +913,7 @@ timeline.push({
       </p>
       <select id="education" style="padding:8px;">
         <option value="">Please select</option>
+        <option>High school</option>
         <option>Primary school</option>
         <option>Secondary school or equivalent</option>
         <option>Undergraduate degree</option>
@@ -2177,7 +2161,7 @@ const strategySurveyTrial = {
 timeline.push(strategySurveyTrial);
 
 
-  
+
 timeline.push(psiqTrial);
 
 
@@ -2223,4 +2207,3 @@ jsPsych.run(timeline);
 
 </body>
 </html>
-
