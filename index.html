@@ -97,7 +97,7 @@
       justify-content: space-around;
       gap: 8px;
       min-height: 260px;
-      padding: 12px 8px 30px;
+      padding: 12px 8px 48px;
       border: 1px solid #ddd;
       border-radius: 8px;
       background: #fafafa;
@@ -126,7 +126,7 @@
 
     .peg-label {
       position: absolute;
-      bottom: -26px;
+      bottom: -42px;
       left: 0;
       width: 100%;
       font-weight: bold;
@@ -316,8 +316,25 @@
       }
 
       .psiq-scale {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
         margin-top: 10px;
         justify-content: space-between;
+        align-items: flex-start;
+        gap: 0;
+      }
+
+      .psiq-scale label {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 11px;
+      }
+
+      .psiq-scale input {
+        width: 14px;
+        height: 14px;
+        margin: 3px 0 0;
       }
     }
  
@@ -2206,3 +2223,4 @@ jsPsych.run(timeline);
 
 </body>
 </html>
+
