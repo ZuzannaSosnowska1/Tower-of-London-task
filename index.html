@@ -434,6 +434,68 @@ body {
   </style>
 
 
+
+  <style id="force-mobile-board-separation">
+    /* On phones, put the task and goal boards in separate vertical sections. */
+    @media screen and (max-width: 768px) {
+      .boards-wrap {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 56px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 24px 0 48px !important;
+        padding: 0 12px 24px !important;
+        box-sizing: border-box !important;
+        position: relative !important;
+        overflow: visible !important;
+      }
+      .boards-wrap > .board-panel,
+      .boards-wrap > .goal-panel {
+        display: block !important;
+        position: relative !important;
+        inset: auto !important;
+        float: none !important;
+        flex: 0 0 auto !important;
+        align-self: stretch !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        box-sizing: border-box !important;
+      }
+      .boards-wrap > .board-panel h3 {
+        display: block !important;
+        margin: 0 0 12px !important;
+      }
+      .boards-wrap > .board-panel > .board {
+        display: flex !important;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 250px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+      }
+      .boards-wrap > .board-panel > .capacity-note {
+        display: block !important;
+        position: static !important;
+        margin: 10px 0 0 !important;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
