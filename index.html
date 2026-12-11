@@ -273,17 +273,22 @@
     }
 
     @media (max-width: 600px) {
+      /* Stack the two boards vertically on phones so they never compete for width. */
       .boards-wrap {
-        grid-template-columns: minmax(0, 1fr) minmax(145px, 0.58fr);
-        gap: 10px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        width: 100%;
       }
 
       .board-panel {
         width: 100%;
+        min-width: 0;
       }
 
       .goal-panel {
-        max-width: none;
+        width: 100%;
+        max-width: 100%;
+        justify-self: stretch;
       }
 
       .goal-panel .board {
