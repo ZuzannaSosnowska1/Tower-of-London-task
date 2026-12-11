@@ -840,14 +840,17 @@ function sendTrialToSheet(trial) {
       education: demographicResponses.education ?? "",
       education_other: demographicResponses.education_other ?? ""
     },
-    trials: [
-      {
-        ...trial,
-        participant_id: participantId,
-        trial_type: trial.trial_type || trial.type || "",
-        round_id: trial.round_id || "",
-        termination_reason: trial.termination_reason || ""
-      }
+       trials: [
+      (function() {
+        const { stimulus, ...trialWithoutStimulus } = trial;
+        return {
+          ...trialWithoutStimulus,
+          participant_id: participantId,
+          trial_type: trial.trial_type || trial.type || "",
+          round_id: trial.round_id || "",
+          termination_reason: trial.termination_reason || ""
+        };
+      })()
     ]
   };
 
