@@ -502,7 +502,7 @@ body {
 
 <div class="study-contact">
   Study contact: Zuzanna Sosnowska |
-  <a href="zuzannasosnowska023@gmail.com">zuzannasosnowska023@gmail.com</a>
+  <a href="mailto:zuzannasosnowska023@gmail.com">zuzannasosnowska023@gmail.com</a>
 </div>
 
   <div id="participant-id-banner">
@@ -818,109 +818,65 @@ psiqHTML += `
 // INITIALIZE jsPsych
 // =========================================================
 
+// =========================================================
+// INITIALIZE jsPsych
+// =========================================================
 
-  const jsPsych = initJsPsych({
+// Sends one finished trial to Google Sheets right away.
+function sendTrialToSheet(trial) {
+
+  // Never send anything unless the participant consented.
+  if (demographicResponses.consent !== "Yes") {
+    return;
+  }
+
+  const payload = {
+    participantId: participantId,
+    demographics: {
+      consent: demographicResponses.consent ?? "",
+      age: demographicResponses.age ?? "",
+      gender: demographicResponses.gender ?? "",
+      gender_other: demographicResponses.gender_other ?? "",
+      education: demographicResponses.education ?? "",
+      education_other: demographicResponses.education_other ?? ""
+    },
+    trials: [
+      {
+        ...trial,
+        participant_id: participantId,
+        trial_type: trial.trial_type || trial.type || "",
+        round_id: trial.round_id || "",
+        termination_reason: trial.termination_reason || ""
+      }
+    ]
+  };
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    keepalive: true,
+    body: JSON.stringify(payload)
+  })
+    .then(() => {
+      console.log("Trial " + trial.trial_index + " submission initiated.");
+    })
+    .catch(error => {
+      console.error("Google Sheets submission failed:", error);
+    });
+}
+
+const jsPsych = initJsPsych({
   display_element: "experiment",
 
   show_progress_bar: true,
   message_progress_bar: "Study progress",
 
-  on_finish: function() {
-
-    const allData = jsPsych.data.get().values();
-
-    // Do not submit any data if the participant declined consent.
-    const demographicTrial = allData.find(
-      trial => trial.task === "demographics"
-    );
-
-    const consent =
-      demographicTrial?.consent ??
-      demographicTrial?.response?.consent ??
-      "";
-
-    if (consent !== "Yes") {
-      console.log("Consent not given. No data will be submitted.");
-      return;
-    }
-
-    // Get participant ID.
-    const savedParticipantId = participantId;
-
-    if (!savedParticipantId) {
-      console.error("Participant ID is missing. Data not submitted.");
-      return;
-    }
-
-
-
-
-    // Collect demographics, including both Other text fields.
-    const demographics = {
-      consent: consent,
-
-      age:
-        demographicTrial?.age ??
-        demographicTrial?.response?.age ?? "",
-
-      gender:
-        demographicTrial?.gender ??
-        demographicTrial?.response?.gender ?? "",
-
-      gender_other:
-        demographicTrial?.gender_other ??
-        demographicTrial?.response?.gender_other ?? "",
-
-      education:
-        demographicTrial?.education ??
-        demographicTrial?.response?.education ?? "",
-
-      education_other:
-        demographicTrial?.education_other ??
-        demographicTrial?.response?.education_other ?? ""
-    };
-
-    // Prepare all experiment trials.
-    const trials = allData.map((trial, index) => ({
-      ...trial,
-
-      participant_id: savedParticipantId,
-
-      trial_index: trial.trial_index ?? index,
-
-      trial_type: trial.trial_type || trial.type || "",
-
-      round_id: trial.round_id || "",
-
-      termination_reason: trial.termination_reason || ""
-    }));
-
-    // Prepare Google Sheets payload.
-    const payload = {
-      participantId: savedParticipantId,
-      demographics: demographics,
-      trials: trials
-    };
-
-    // Send data to Google Apps Script.
-   fetch(GOOGLE_SCRIPT_URL, {
-  method: "POST",
-  mode: "no-cors",
-  body: JSON.stringify(payload)
-})
-
-    .then(() => {
-      console.log("Experiment data submission initiated.");
-    })
-
-    .catch(error => {
-      console.error("Google Sheets submission failed:", error);
-    });
-
+  // Runs after EVERY completed trial (after the trial's own on_finish,
+  // so PSIQ scores, strategy answers, etc. are already in `data`).
+  on_trial_finish: function(data) {
+    sendTrialToSheet(data);
   }
-
 });
-
 const timeline = [];
 
 
@@ -944,7 +900,7 @@ timeline.push({
       <p>
         I am a Cognitive Science student at Nicolaus Copernicus
         University in Toruń, conducting a research study on
-        mental imagery and problem-solving.
+        mental imagery and problem-solving. The experiment should take around 10 minutes.
       </p>
       <p>
         Participation is voluntary and anonymous.
@@ -1153,9 +1109,8 @@ timeline.push({
 
       <p>
         In each round, you will see a starting arrangement
-        and a goal arrangement. Your task is to make the
-        arrangement on the upper part of the screen match
-        the goal on the bottom part.
+        and a goal arrangement. Your task is to make your arrangement match the
+        the goal arrangement.
       </p>
 
       <ul>
@@ -1196,7 +1151,7 @@ timeline.push({
         </li>
 
         <li>
-          Try to solve each task using the smallest possible number
+          Try to solve each task using the minimum possible number
           of moves and in the shortest possible time.
         </li>
 
@@ -1212,7 +1167,7 @@ timeline.push({
         </li>
 
         <li>
-          When the upper board matches the goal board,
+          When your board matches the goal board,
           the round ends automatically.
         </li>
 
@@ -2280,12 +2235,11 @@ timeline.push({
     <h2>Thank you!</h2>
 
     <p>
-      You have completed the Tower of London task
-      and the questionnaire.
+      You have completed all parts of the experiment.
     </p>
 
     <p>
-      Click Finish to complete the experiment.
+      Click Finish to submit your responses.
     </p>
 
   `,
