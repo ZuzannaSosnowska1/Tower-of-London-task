@@ -67,14 +67,14 @@
     }
 
     .goal-panel .board {
-      min-height: 210px;
-      padding: 10px 6px 26px;
+      min-height: 230px;
+      padding: 10px 6px 42px;
       gap: 5px;
     }
 
     .goal-panel .peg {
       min-width: 0;
-      height: 175px;
+      height: 180px;
     }
 
     .goal-panel .ball {
@@ -96,8 +96,8 @@
       align-items: flex-end;
       justify-content: space-around;
       gap: 8px;
-      min-height: 260px;
-      padding: 12px 8px 30px;
+      min-height: 280px;
+      padding: 12px 8px 42px;
       border: 1px solid #ddd;
       border-radius: 8px;
       background: #fafafa;
@@ -126,10 +126,13 @@
 
     .peg-label {
       position: absolute;
-      bottom: -26px;
+      top: calc(100% + 7px);
+      bottom: auto;
       left: 0;
       width: 100%;
       font-weight: bold;
+      line-height: 1.2;
+      text-align: center;
       pointer-events: none;
     }
 
@@ -284,11 +287,12 @@
       }
 
       .goal-panel .board {
-        min-height: 190px;
+        min-height: 215px;
+        padding-bottom: 38px;
       }
 
       .goal-panel .peg {
-        height: 155px;
+        height: 160px;
       }
 
       .goal-panel .ball {
@@ -298,7 +302,8 @@
       }
 
       .board {
-        min-height: 235px;
+        min-height: 250px;
+        padding-bottom: 40px;
       }
 
       .peg {
@@ -316,8 +321,24 @@
       }
 
       .psiq-scale {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
         margin-top: 10px;
         justify-content: space-between;
+        gap: 2px;
+      }
+
+      .psiq-scale label {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 11px;
+      }
+
+      .psiq-scale input {
+        width: 15px;
+        height: 15px;
+        margin: 3px 0 0;
       }
     }
 
@@ -1206,8 +1227,10 @@ function renderBoard(
 
     rod.className = "rod";
 
+    const boardScale = isGoal ? 0.82 : 1;
+
     rod.style.height =
-      (CAPACITY[pegName] * 48 + 16) + "px";
+      (CAPACITY[pegName] * 48 + 16) * boardScale + "px";
 
     pegEl.appendChild(rod);
 
@@ -1234,7 +1257,8 @@ function renderBoard(
 
       ball.style.backgroundColor = BALL_COLORS[ballNumber];
 
-      ball.style.bottom = (index * 42 + 3) + "px";
+      ball.style.bottom =
+        (index * 42 * boardScale + 3) + "px";
 
       ball.setAttribute(
         "aria-label",
@@ -1325,46 +1349,52 @@ if (
 
       ${
         isTestRound
-
-        ? `
-
-          <h2 style="color:#5555aa;">
-            TEST ROUND – PRACTICE ONLY
-          </h2>
-
-          <div class="test-notice">
-
-            <h3>Practice Round</h3>
-
-            <p>
-              This is a practice round to help you become
-              familiar with the task.
-            </p>
-            <p>
-              There is no move limit. Try to solve the task using
-              as few moves as possible.
-            </p>
-<p class="move-limit">
-              Time limit: ${problem.timeLimit} seconds
-            </p>
-
-            <p>
-              After completing this practice round,
-              you will proceed to the actual experiment.
-            </p>
-
-          </div>
-
-        `
-
-        : `
-
-          <h2>
-            Experiment Round ${actualRoundNumber}
-            of ${rounds.length}
-          </h2>
-
-        `
+          ? `
+            <h2 style="color:#5555aa;">
+              TEST ROUND – PRACTICE ONLY
+            </h2>
+            <div class="test-notice">
+              <h3>Practice Round</h3>
+              <p>
+                This is a practice round to help you become
+                familiar with the task.
+              </p>
+              <p>
+                There is no move limit. Try to solve the task using
+                as few moves as possible.
+              </p>
+              <p class="move-limit">
+                Time limit: ${problem.timeLimit} seconds
+              </p>
+              <p>
+                After completing this practice round,
+                you will proceed to the actual experiment.
+              </p>
+            </div>
+          `
+          : `
+            <h2 style="color:#5555aa;">
+              EXPERIMENT ROUND ${actualRoundNumber} OF ${rounds.length}
+            </h2>
+            <div class="test-notice">
+              <h3>Experiment Round ${actualRoundNumber}</h3>
+              <p>
+                This is experiment round ${actualRoundNumber}
+                of ${rounds.length}.
+              </p>
+              <p>
+                There is no move limit. Try to solve the task using
+                as few moves as possible.
+              </p>
+              <p class="move-limit">
+                Time limit: ${problem.timeLimit} seconds
+              </p>
+              <p>
+                The round will end automatically when you solve the task
+                or when the time limit expires.
+              </p>
+            </div>
+          `
       }
 
 
